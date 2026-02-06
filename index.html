@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Rose Day Darling</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 50%, #1a0a2e 100%);
+            overflow-x: hidden;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Floating hearts background */
+        .heart {
+            position: fixed;
+            color: rgba(255, 107, 107, 0.3);
+            animation: float 15s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Rose Container */
+        .rose-container {
+            position: relative;
+            width: 350px;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Rose Image */
+        .rose-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 30px rgba(196, 30, 58, 0.4));
+            animation: roseFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes roseFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Sparkle effect on rose */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            box-shadow: 0 0 10px #ffd700;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Letter Styles */
+        .letter-container {
+            position: relative;
+            width: 200px;
+            height: 140px;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #f5e6d3, #e8d4b8);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: translateY(-5px);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: linear-gradient(145deg, #e8d4b8, #d4c4a8);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 10;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: linear-gradient(145deg, #e8d4b8, #d4c4a8);
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+        }
+
+        .envelope-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            z-index: 5;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(145deg, #c41e3a, #8b0000);
+            border-radius: 50%;
+            z-index: 15;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #ffd700;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Folded Letter (inside envelope) */
+        .folded-letter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 100px;
+            background: linear-gradient(145deg, #fffef5, #f5f0e6);
+            border-radius: 4px;
+            z-index: 5;
+            transition: all 0.6s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .folded-letter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(145deg, #f5f0e6, #e8e0d5);
+            border-radius: 4px 4px 0 0;
+            transform-origin: top;
+            transition: transform 0.6s ease 0.3s;
+        }
+
+        .envelope.open .folded-letter {
+            opacity: 0;
+            transform: translate(-50%, -80%) scale(0.8);
+        }
+
+        /* Message Paper - Simple Letter */
+        .message-paper {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 300px;
+            padding: 40px 30px;
+            background: linear-gradient(145deg, #fffef8, #f5f0e6);
+            border-radius: 12px;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.6);
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-align: center;
+        }
+
+        .message-paper.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .letter-simple {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .letter-rose-icon {
+            font-size: 60px;
+            animation: roseBounce 1s ease infinite alternate;
+        }
+
+        @keyframes roseBounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .letter-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 26px;
+            color: #8b0000;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(139, 0, 0, 0.1);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 20px;
+            color: #8b0000;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: #8b0000;
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .message-paper.show .close-btn {
+            opacity: 1;
+        }
+
+        /* Glow effect */
+        .glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(196, 30, 58, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        /* Title */
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: titleGlow 2s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from {
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px rgba(255, 215, 0, 0.3);
+            }
+            to {
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 40px rgba(255, 215, 0, 0.6);
+            }
+        }
+
+        /* Instruction text */
+        .instruction {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .rose-container {
+                width: 250px;
+                height: 350px;
+            }
+            
+            .title {
+                font-size: 36px;
+            }
+            
+            .message-paper {
+                width: 260px;
+            }
+            
+            .message-text {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div id="hearts-container"></div>
+
+    <div class="min-h-screen flex flex-col items-center justify-center p-4 relative z-10">
+        <!-- Title -->
+        <h1 class="title">Happy Rose Day! 🌹</h1>
+
+        <!-- Main Content -->
+        <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16">
+            
+            <!-- Rose -->
+            <div class="rose-container">
+                <div class="glow" style="top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
+                
+                <!-- Rose Image from online -->
+                <img src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=400&h=500&fit=crop" 
+                     alt="Beautiful Red Rose" 
+                     class="rose-image">
+                
+                <!-- Sparkles around rose -->
+                <div class="sparkle" style="top: 15%; left: 10%; animation-delay: 0s;"></div>
+                <div class="sparkle" style="top: 25%; right: 15%; animation-delay: 0.5s;"></div>
+                <div class="sparkle" style="bottom: 25%; left: 20%; animation-delay: 1s;"></div>
+                <div class="sparkle" style="bottom: 15%; right: 10%; animation-delay: 1.5s;"></div>
+                <div class="sparkle" style="top: 50%; left: 5%; animation-delay: 0.3s;"></div>
+                <div class="sparkle" style="top: 50%; right: 5%; animation-delay: 0.8s;"></div>
+            </div>
+
+            <!-- Letter -->
+            <div class="letter-container" id="letterContainer">
+                <div class="envelope" id="envelope">
+                    <div class="envelope-flap"></div>
+                    <!-- Folded letter visible inside -->
+                    <div class="folded-letter"></div>
+                    <div class="envelope-content">💌</div>
+                    <div class="wax-seal">❤</div>
+                    <div class="envelope-body"></div>
+                </div>
+                
+                <!-- Unfolded Message Paper -->
+                <div class="message-paper" id="messagePaper">
+                    <button class="close-btn" id="closeBtn">×</button>
+                    
+                    <!-- Simple Letter Content -->
+                    <div class="letter-simple">
+                        <div class="letter-rose-icon">🌹</div>
+                        <p class="letter-message">Happy Rose Day Sanchita!! You are the most beautiful rose in my life's garden. Your love fills my heart with endless joy and happiness. Forever yours! 💕</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="instruction">Click the letter to open your surprise! ✨</p>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartSymbols = ['❤', '💖', '💕', '💗', '💝'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Letter interaction
+        const letterContainer = document.getElementById('letterContainer');
+        const envelope = document.getElementById('envelope');
+        const messagePaper = document.getElementById('messagePaper');
+        const closeBtn = document.getElementById('closeBtn');
+        let isOpen = false;
+
+        letterContainer.addEventListener('click', function(e) {
+            if (e.target === closeBtn) return;
+            
+            if (!isOpen) {
+                envelope.classList.add('open');
+                setTimeout(() => {
+                    messagePaper.classList.add('show');
+                }, 300);
+                isOpen = true;
+                
+                // Play a subtle sound effect (optional - using Web Audio API)
+                playOpenSound();
+            }
+        });
+
+        closeBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            messagePaper.classList.remove('show');
+            setTimeout(() => {
+                envelope.classList.remove('open');
+            }, 400);
+            isOpen = false;
+        });
+
+        // Simple sound effect using Web Audio API
+        function playOpenSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                oscillator.frequency.exponentialRampToValueAtTime(1046.5, audioContext.currentTime + 0.1); // C6
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                // Audio not supported, silently fail
+            }
+        }
+
+        // Add extra sparkles on rose hover
+        const roseContainer = document.querySelector('.rose-container');
+        roseContainer.addEventListener('mouseenter', function() {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = '0s';
+                    sparkle.style.animationDuration = '1.5s';
+                    roseContainer.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 1500);
+                }, i * 80);
+            }
+        });
+
+        // Initialize
+        createHearts();
+    </script>
+</body>
+</html>
